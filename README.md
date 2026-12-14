@@ -1,6 +1,6 @@
-# Xiaoxiao TTS Reader Demo
+# Edge TTS Reader Demo
 
-A simple Python desktop demo that uses Microsoft Edge's **Microsoft 晓晓 Online (Natural)** neural voice (`zh-CN-XiaoxiaoNeural`) via `edge-tts` to read aloud paragraphs pasted into the UI.
+A simple Python desktop demo that uses Microsoft Edge's online neural voices via `edge-tts` to read aloud paragraphs pasted into the UI.
 
 ## Features
 

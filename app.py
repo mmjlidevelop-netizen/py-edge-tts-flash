@@ -1,4 +1,4 @@
-"""Simple desktop UI demo using Microsoft Edge 'Xiaoxiao' Neural TTS with low-latency streaming playback."""
+"""Simple desktop UI demo using Microsoft Edge Neural TTS with low-latency streaming playback."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from voices import (
 )
 
 SAMPLE_TEXT = (
-    "你好！我是微软晓晓语音助手。请在这里粘贴任何中文或中英文混合段落，"
+    "你好！我是微软语音助手。请在这里粘贴任何中文或中英文混合段落，"
     "调整下方的语速滑块，然后点击“朗读”按钮即可收听自然流畅的语音播报。"
 )
 
@@ -212,7 +212,7 @@ class VoiceBrowserDialog(tk.Toplevel):
     def __init__(
         self,
         parent: tk.Tk,
-        app: XiaoxiaoTTSApp,
+        app: EdgeTTSApp,
         initial_catalog: list[dict[str, str]] | None = None,
     ) -> None:
         super().__init__(parent)
@@ -474,13 +474,13 @@ class VoiceBrowserDialog(tk.Toplevel):
         self.destroy()
 
 
-class XiaoxiaoTTSApp:
-    """Tkinter GUI for pasting paragraphs and reading them aloud with Xiaoxiao."""
+class EdgeTTSApp:
+    """Tkinter GUI for pasting paragraphs and reading them aloud with Microsoft Edge TTS."""
 
     def __init__(self, root: tk.Tk, base_dir: Path | None = None) -> None:
         self.root = root
         self._base_dir = base_dir or Path(__file__).resolve().parent
-        self.root.title("Xiaoxiao TTS Reader (微软晓晓语音朗读)")
+        self.root.title("Edge TTS Reader (微软语音朗读)")
         self.root.geometry("720x540")
         self.root.minsize(560, 440)
 
@@ -774,7 +774,7 @@ class XiaoxiaoTTSApp:
         self._waiting_for_chunk = True
         self.pause_btn.config(text="Pause", state=tk.DISABLED)
         self.stop_btn.config(state=tk.NORMAL)
-        self.status_var.set("Connecting to Microsoft Xiaoxiao...")
+        self.status_var.set("Connecting to Microsoft Edge TTS...")
 
         threading.Thread(
             target=self._run_streaming_worker,
@@ -983,7 +983,7 @@ class XiaoxiaoTTSApp:
         dest = filedialog.asksaveasfilename(
             title="Save MP3",
             defaultextension=".mp3",
-            initialfile="xiaoxiao_tts.mp3",
+            initialfile="edge_tts.mp3",
             filetypes=[("MP3 Audio", "*.mp3"), ("All Files", "*.*")],
         )
         if not dest:
@@ -1044,7 +1044,7 @@ def enable_windows_dpi_awareness() -> None:
 def main() -> None:
     enable_windows_dpi_awareness()
     root = tk.Tk()
-    XiaoxiaoTTSApp(root)
+    EdgeTTSApp(root)
     root.mainloop()
 
 
