@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Microsoft 晓晓 Online (Natural) - Chinese (Mainland)",
+    "id": "zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "label": "Microsoft 云希 Online (Natural) - Chinese (Mainland)",
+    "id": "zh-CN-YunxiNeural"
+  },
+  {
+    "label": "Microsoft 云扬 Online (Natural) - Chinese (Mainland)",
+    "id": "zh-CN-YunyangNeural"
+  },
+  {
+    "label": "Microsoft 晓伊 Online (Natural) - Chinese (Mainland)",
+    "id": "zh-CN-XiaoyiNeural"
+  }
+]
